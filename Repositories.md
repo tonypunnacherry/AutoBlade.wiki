@@ -13,11 +13,11 @@ First, you would create a root blade for the app, then entity blades for each co
 public interface GameRepository {}
 
 @Repository
-@Anchored(Anchors.GAME)
+@Anchored("Game")
 public interface TeamRepository {}
 
 @Repository
-@Anchored(Anchors.TEAM)
+@Anchored("Team")
 public interface PlayerRepository {}
 ```
 
@@ -30,7 +30,7 @@ Currently, your repositories are empty. You need to add methods that perform act
 Here is an example for TeamRepository, which also demonstrates AutoBlade's "deep search" capabilities:
 ```java
 @Repository
-@Anchored(Anchors.GAME)
+@Anchored("Game")
 public interface TeamRepository {
     @Create
     void createTeam(UUID teamId);
