@@ -1,4 +1,12 @@
 # Documentation
 * [Creating Blades](Blades)
 * [Injecting Services](Injection)
-* [Anchoring Services](Anchors)
+* [Preparing Anchors](Anchors)
+* [Building Repositories](Repositories)
+* [Scoping Services](Scoped)
+* [Using Factories](Factories)
+* [Using Builders](Builders)
+* [Mapping Strategies](Strategies)
+* [Dispatching](Dispatchers)
+* [Dynamic Binding](Dynamic)
+* [Proxies and Bridges](Proxies)
