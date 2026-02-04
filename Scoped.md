@@ -7,7 +7,7 @@ To give the service permanent lifetime within your scope, you must use `@Scoped`
 Here is an example:
 ```java
 @Scoped
-@Anchored(Anchors.USER)
+@Anchored("User")
 public class MyUserService implements UserService {
     @Inject
     public MyUserService(GroupService groupService) { //todo }
