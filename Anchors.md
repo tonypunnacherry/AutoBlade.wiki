@@ -1,8 +1,8 @@
 A subcomponent can represent an entity in your application, in which you want to scope your services. For example, you might have user sessions in a web application, or entities in a video game. Our goal is to **anchor** services onto subcomponents.
 
-To define anchors, you need to perform three steps. First, you need to define a "blade type" enum that extends our type interface:
+To define anchors, you need to perform three steps. First, you need to define a "blade type" enum that implements our type interface:
 ```java
-public enum Anchors extends BladeType {
+public enum Anchors implements BladeType {
    GROUP,
    USER
 }
