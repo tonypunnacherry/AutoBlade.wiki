@@ -24,7 +24,11 @@ public record UserData(@Id UUID userId, String username) {}
 This part is optional, but highly recommended. Define final static constants to pass to the annotations. This will allow you to easily rename Blade keys across your app, as well as to enforce the correct value.
 ```java
 public class Anchor {
-    public final static String TEAM = "Team";
-    public final static String PLAYER = "Player";
+    public final static String ITEM = "Item";
+}
+
+@Blade(Anchor.ITEM)
+public interface ItemBlade {
+    // define your contract
 }
 ```
