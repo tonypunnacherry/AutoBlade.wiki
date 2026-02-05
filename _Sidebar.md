@@ -15,3 +15,4 @@
 * [Serializers](Serializers)
 * [Persistent State](Persistence)
 * [Event Bus](Events)
+* [Migration from Dagger](Migration)
