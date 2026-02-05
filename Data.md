@@ -1,0 +1,3 @@
+**Under development - feature not available yet**
+
+Blades by default come with a module and subcomponent. This supports dependency injection. If you want to insert a simple entity (or a data record / POJO) into your repository that doesn't have the overhead of dependency injection, you can simply create a Blade without any services. AutoBlade will automatically replace the Blade with the seed when adding it to your repository graph.
