@@ -12,7 +12,7 @@ public class MyServiceImpl implements MyService {
 
 Usage:
 ```java
-myServiceBuilder.setParam1("test").build();
+myServiceBuilder.param1("test").build();
 ```
 
 It integrates with Dagger's Assisted Inject functionality. Auto Builder will make the Assisted Factory for you, by using the interface name `MyService` followed by the default suffix `Factory` to create `MyServiceBuilder`.
