@@ -9,7 +9,7 @@
 * [Using Factories](Factories)
 * [Using Builders](Builders)
 * [Mapping Strategies](Strategies)
-* [Dynamic Binding](Dynamic)
+* [Feature Flags](Flags)
 * [Proxies and Bridges](Proxies)
 * [Data Nodes](Data)
 * [Snapshots](Snapshots)
