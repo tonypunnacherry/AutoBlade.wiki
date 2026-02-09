@@ -15,7 +15,7 @@
 * [Data Nodes](Data)
 * [Snapshots](Snapshots)
 * [Serializers](Serializers)
-* [Persistent State](Persistence)
+* [Hydration and Persistence](Persistence)
 * [Event Bus](Events)
 * [Orchestration](Orchestration)
 * [Migration from Dagger](Migration)
