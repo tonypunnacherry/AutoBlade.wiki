@@ -9,7 +9,6 @@
 * [Using Factories](Factories)
 * [Using Builders](Builders)
 * [Mapping Strategies](Strategies)
-* [Dispatching](Dispatchers)
 * [Dynamic Binding](Dynamic)
 * [Proxies and Bridges](Proxies)
 * [Data Nodes](Data)
