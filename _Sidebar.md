@@ -1,3 +1,5 @@
+# About
+* [Motivation](Motivation)
 # Documentation
 * [Creating Blades](Blades)
 * [Injecting Services](Injection)
