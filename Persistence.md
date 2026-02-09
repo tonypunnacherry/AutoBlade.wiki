@@ -114,3 +114,16 @@ public interface DataPolicy<S extends Seed> {
     }
 }
 ```
+
+Wrappers to pass custom settings to existing policies.  This would allow you to specify hydration/flushing rules in particular
+
+```java
+// User defines a generic SQL driver
+DataPolicy<UserSeed> sqlDriver = new MySqlDriver<>();
+
+// User creates a "Stateless" wrapper for their Web API
+DataPolicy<UserSeed> webPolicy = new PolicyWrapper<>(sqlDriver, PolicySettings.WEB_API);
+
+// User creates a "Stateful" wrapper for their Game Server using the SAME driver
+DataPolicy<UserSeed> gamePolicy = new PolicyWrapper<>(sqlDriver, PolicySettings.GAME_SERVER);
+```
