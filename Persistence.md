@@ -7,12 +7,29 @@ Two options: EAGER (hydrate immediately upon the creation of your Blade- otherwi
 
 Storage strategies are attached to the seed. Blade will make a "manifest" that maps out the most efficient hydration/flushing strategy.
 
+If you are using hydration, your seed is no longer the only object that is used to generate a blade. So you must generate a data policy that accepts your seed. You can use your seed to "initialize" your data model, which would also be immediately flushed based on your flushing policy. This will then be hydrated into your Blade upon initialization.
+
+You can also set up caching with every storage policy. There is a cache policy if you'd like to customize it.
+
+## Flushing
+
+To SAVE the data to your external "source"
+Two "stages"--
+1. "Hold" - which stages the data in memory for flushing when triggered
+2. "Release" - releases the data updates to the external service
+
+Release policy: EAGER or LAZY. Lazy means you only release upon a trigger. You must call the release on your own. EAGER will release as soon as your data model is updated. This is generally not recommended as it can have a significant performance impact. A rare exception may be if you are releasing to another container in memory that exists outside of your AutoBlade app.
+
+By default, release is lazy. You can force "eager" release polices per event (e.g. creation, deletion, updating) in your data policy. However, a deletion event won't trigger with a sudden crash or program shut down. You must lazily trigger your release with your own detection.
+
 ```java
 @Seed(Anchor.USER)
 // The user just lists the tiers. Your library coordinates the sequence.
 @StorageTier(provider = RedisCache.class)
 public record UserSeed(@Id UUID id) {}
 ```
+
+## Data Policy
 
 Defining your data policy:
 
