@@ -1,5 +1,10 @@
 This feature is NOT done. This is just a dump of ideas/proposals.
 
+## Hydration
+To LOAD the data from an external "source" into your Blades. This can populate your payload, repositories, as well as your individual snapshot values.
+
+Two options: EAGER (hydrate immediately upon the creation of your Blade- otherwise load a new instance of the seed), or LAZY (hydrates only when a service requires access- thus data is pulled via a provider)
+
 Storage strategies are attached to the seed. Blade will make a "manifest" that maps out the most efficient hydration/flushing strategy.
 
 ```java
