@@ -1,15 +1,18 @@
 This feature is NOT done. This is just a dump of ideas/proposals.
 
 ## Hydration
-To LOAD the data from an external "source" into your Blades. This can populate your payload, repositories, as well as your individual snapshot values.
+To LOAD the data from an external "source" into your Blades. This can populate your seed/payload, repositories, as well as your individual snapshot values. Note that the seed acts as your entity's "data model" - so you must hydrate it to regenerate your Blade. After that, AutoBlade can hydrate any services using your hydration manifest, by calling the appropriate setter methods.
 
-Two options: EAGER (hydrate immediately upon the creation of your Blade- otherwise load a new instance of the seed), or LAZY (hydrates only when a service requires access- thus data is pulled via a provider)
+Two options: EAGER (hydrate immediately upon the creation of your Blade- otherwise load a new instance of the seed), or LAZY (hydrates only when a service requires access- thus data is pulled via a provider).
 
-Storage strategies are attached to the seed. Blade will make a "manifest" that maps out the most efficient hydration/flushing strategy.
+- EAGER hydration is done by hydrating your seed. A seed must be eagerly hydrated. Eager hydration is automatic for every seed, if you add a storage policy to it. A seed should not consist of any temporary states that you do not wish to store permanently and identify the entity.
+- LAZY hydration is done by hydrating your service. The value will only be hydrated once the service is created, by calling all the "hydrators"
 
-If you are using hydration, your seed is no longer the only object that is used to generate a blade. So you must generate a data policy that accepts your seed. You can use your seed to "initialize" your data model, which would also be immediately flushed based on your flushing policy. This will then be hydrated into your Blade upon initialization.
+A hydrator is marked with `@Hydrate`. You must apply it to a method, or a field marked with `@Setter`. AutoBlade will implicitly assume the property name based on the method args and the field names. But you can pass a custom property name with `@Hydrate("fieldName")`.
 
-You can also set up caching with every storage policy. There is a cache policy if you'd like to customize it.
+You can attach storage strategies to the seed. Blade will make a "manifest" that maps out the most efficient hydration/flushing strategy. Your strategy will consume the manifest and generate appropriate external calls to your storage provider. We have built-in strategies for common storage mechanisms including SQL, and will constantly work to add more support. You can always extend/customize strategies if you need, or build your own strategy from scratch if there is zero support.
+
+You can also set up caching with every storage policy. There is a cache policy if you'd like to customize it further. There is support for in-memory caches and L2 caches. Note that in-memory caching of your repository structures are already built-in using a (possibly concurrent) hash map, but you can swap out repository caching with your own custom policies too.
 
 ## Flushing
 
