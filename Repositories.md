@@ -48,3 +48,24 @@ The `@Create` annotation tells AutoBlade to generate a creation method in your r
 The `@Lookup` annotation tells AutoBlade to generate a retrieval method in your repository. It handles searching within your repository, and is already optimized for runtime and concurrency. AutoBlade's seed contract only guarantees uniqueness within the parent repository. Since `PlayerBlade` is not a direct child of the game, you cannot get an immediate hashed result like `TeamBlade`. AutoBlade will still handle the search very efficiently, using an internal graph-based registry that it maintains. For deep searches, it is your responsibility to write the correct method header with an Optional return type, otherwise you will get a compile time error.
 
 There are more built-in annotations that you can add. You can also compose your own repository methods, by defining an abstract class rather than an interface. You can call generated methods freely to compose your custom methods. You can also gain private access to the underlying data structures using getter annotations. See full documentation for examples.
+
+## Injecting child services
+
+In general, the repository should only be used to establish a hierarchy, as well as calling any entry points to that child. If you'd like to use a child service from a parent service, you can inject the following wrappers:
+
+```java
+ForPlayer<ProfileService>
+OptionalForPlayer<ThemeService>
+```
+
+These will attempt to retrieve the service (using an internal repo) at runtime.
+
+In general it's recommended you enter the scope of an individual entity before performing the activity. However, in some cases, you may want to perform a bulk event and may find it tedious to use an entry point for that update.
+
+We also offer:
+```java
+ForEachPlayer<ProfileService>
+OptionalForEachPlayer<ThemeService>
+```
+
+This way, you can "use" the service on every entity nested under the current parent. 
