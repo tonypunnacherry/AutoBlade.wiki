@@ -10,6 +10,7 @@
 * [Using Builders](Builders)
 * [Mapping Strategies](Strategies)
 * [Feature Flags](Flags)
+* [Feature Configuration](Configuration)
 * [Proxies and Bridges](Proxies)
 * [Data Nodes](Data)
 * [Snapshots](Snapshots)
