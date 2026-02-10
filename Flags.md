@@ -8,4 +8,4 @@ public class MyOptionalService implements MyService {
 }
 ```
 
-AutoBlade will mount features based on the flags that you set in the Blade. The flags can be passed as part of the seed, or hydrated from an external source - but you must determine the flags before instantiating your Blade.
+AutoBlade will mount features based on the flags that you set in the Blade. Flags must be passed as a set when building your Blade. You can allow dynamic flags, which lets you toggle / update the data in advance. If no flags are passed, it will be treated as "true" by default (meaning the feature won't be excluded).
