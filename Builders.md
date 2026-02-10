@@ -4,7 +4,7 @@ A builder (like a factory) allows you to construct an implementation with runtim
 @AutoBuilder
 public class MyServiceImpl implements MyService {
     @AssistedInject
-    public PlayerBadgeImpl(@Assisted String param1, MyOtherService otherService) {
+    public MyServiceImpl(@Assisted String param1, MyOtherService otherService) {
         // todo
     }
 }
