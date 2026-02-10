@@ -10,7 +10,6 @@
 * [Using Builders](Builders)
 * [Mapping Strategies](Strategies)
 * [Feature Flags](Flags)
-* [Rule Inheritance](Rules)
 * [Proxies and Bridges](Proxies)
 * [Data Nodes](Data)
 * [Snapshots](Snapshots)
