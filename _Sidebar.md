@@ -15,6 +15,7 @@
 * [Snapshots](Snapshots)
 * [Serializers](Serializers)
 * [Persistent State](Persistence)
+* [State Machines](State)
 * [Event Bus](Events)
 * [Orchestration](Orchestration)
 * [Migration from Dagger](Migration)
