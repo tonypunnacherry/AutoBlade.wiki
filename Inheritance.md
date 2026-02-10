@@ -1,0 +1,1 @@
+You may have "settings" and "rules" for your feature which you would like to inherit from a parent scope.
