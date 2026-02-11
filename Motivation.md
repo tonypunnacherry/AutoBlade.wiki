@@ -26,7 +26,7 @@ Hydration can be lazy, meaning you only pull the data you need to perform a data
 
 ## Not a request-response model
 
-AutoBlade does not receive requests. Instead it makes requests to retrieve and update data. If you are still writing an API, you just need to import your AutoBlade code into your service. You can use the root of the service to get started.
+AutoBlade does not receive requests. Instead it makes requests to retrieve and update data. If you are still writing an API, you just need to import your AutoBlade code into your service. You can use the root of the service to get started. Finally, you can use AutoBlade on the front end or back end. It is not designed for one or the other - it is an enhancement to Java and Google Dagger's compile-time dependency injection capabilities.
 
 ## Excellent performance
 
