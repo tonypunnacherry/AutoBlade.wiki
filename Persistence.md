@@ -14,6 +14,8 @@ You can attach storage strategies to the seed. Blade will make a "manifest" that
 
 You can also set up caching with every storage policy. There is a cache policy if you'd like to customize it further. There is support for in-memory caches and L2 caches. Note that in-memory caching of your repository structures are already built-in using a (possibly concurrent) hash map, but you can swap out repository caching with your own custom policies too.
 
+You can also hydrate your rules directly, and provide dynamic defaults.
+
 ## Flushing
 
 To SAVE the data to your external "source"
