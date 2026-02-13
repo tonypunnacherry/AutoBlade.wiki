@@ -10,7 +10,7 @@
 * [Using Builders](Builders)
 * [Mapping Strategies](Strategies)
 * [Feature Flags](Flags)
-* [Entity Rules](Rules)
+* [Policy Injection](Policies)
 * [Proxies and Bridges](Proxies)
 * [Data Nodes](Data)
 * [Snapshots](Snapshots)
