@@ -23,16 +23,15 @@ public class AnalyticsService {
     }
 }
 ```
+You can also inject `@Rule Provider<AnalyticsRules> liveRules` if you'd like to fetch the "latest" version of rules. This is only needed if you're using a non-final rule set.
 
 Route your rules to each "layer" (decision making step):
 ```java
-@RuleSet(layer = Layer.PLAN_DEFAULTS)
 public class ProAdminRules {
     @Rule(Feature.ANALYTICS)
     public FeaturePolicy<AnalyticsRules> analytics() {
-        return FeaturePolicy.enabled(new AnalyticsRules() {
-            @Override public int retentionDays() { return 365; }
-        });
+        // Simple, clean, and 100% serializable
+        return FeaturePolicy.enabled(new AnalyticsRules(365, true));
     }
 }
 ```
@@ -57,8 +56,10 @@ Update your seed so it keeps track of the value to "discriminate" against in you
 ```java
 @Seed("User")
 public record UserData(
-    UUID userId, 
+    @Id UUID userId, 
     @Discriminator Role role, // This is the "Key" for the rules
     String username
 ) {}
 ```
+
+Think of this like a "CSS" for your app rules. We will be refining the design.
