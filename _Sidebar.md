@@ -11,6 +11,7 @@
 * [Builders](Builders)
 * [Providers](Providers)
 * [Strategies](Strategies)
+* [Proxies](Proxies)
 
 # Blade State
 * [Repositories](Repositories)
@@ -25,7 +26,6 @@
 * [Serializers](Serializers)
 
 # Blade Govern
-* [Proxies & Bridges](Proxies)
 * [Flags](Flags)
 * [Policies](Policies)
 * [Concurrency](Concurrency)
