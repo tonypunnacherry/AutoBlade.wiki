@@ -23,10 +23,10 @@
 * [Persistence](Persistence)
 * [Hydration](Hydration)
 * [Serializers](Serializers)
-* [Policies](Policies)
 
 # Blade Govern
 * [Proxies & Bridges](Proxies)
 * [Flags](Flags)
+* [Policies](Policies)
 * [Concurrency](Concurrency)
 
