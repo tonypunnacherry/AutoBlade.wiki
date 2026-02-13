@@ -16,6 +16,8 @@ Existing DI frameworks are entirely focused on stateless architectures, to suppo
 
 ## AutoBlade offers a new model
 
+Bring the highly efficient entity component system (ECS) used in video games...into all practical applications.
+
 **Separate your business logic into two domains:**
 * A monolith "state machine" that manages your data and core business rules at lightning speed
 * Microservices that utilize your state machine to make safe transactional updates
