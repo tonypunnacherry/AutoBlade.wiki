@@ -154,3 +154,15 @@ DataPolicy<UserSeed> webPolicy = new PolicyWrapper<>(sqlDriver, PolicySettings.W
 // User creates a "Stateful" wrapper for their Game Server using the SAME driver
 DataPolicy<UserSeed> gamePolicy = new PolicyWrapper<>(sqlDriver, PolicySettings.GAME_SERVER);
 ```
+
+## Partial Hydration
+
+Often times, you don't want to fully hydrate your application - maybe because you only need a part of it. AutoBlade supports partial hydration, and will skip instantiating any dependencies that cannot work with your partial build. You would only be able to use what you chose to hydrate.
+
+This way, you can focus on what you *need* to update within your entity registry - reducing unnecessary memory usage and dependency injection in your service. 
+
+To enable partial hydration, first:
+- Define a partial contract. Blade will only fulfill what you need from the contract.
+- Send your partially hydrated data. Blade will nullify any unnecessary data that your excluded services won't be using.
+
+Note: Partial hydration is designed for microservices / API endpoints, that wants to use the same AutoBlade instance as a unified packaged state controller. In this situation, when creating a new entity, you would need to "seed" the entire root blade. But if you only need to update one domain, you would be able to partially hydrate that. Just exclude unnecessary repositories from your partial blade contract. Our dev tools will help automatically formulate a schema necessary to fulfill the partial contract for you!
