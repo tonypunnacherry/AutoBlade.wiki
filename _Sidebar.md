@@ -15,9 +15,6 @@
 * [Repositories](Repositories)
 * [Data Nodes](Data)
 * [Snapshots](Snapshots)
-* [Slicing](Slicing)
-* [Snaps](Snaps)
-* [Views](Views)
 * [Event Bus](Events)
 * [Orchestration](Orchestration)
 
