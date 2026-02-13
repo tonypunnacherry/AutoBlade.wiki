@@ -4,13 +4,10 @@ public enum Plan { FREE, PRO, ENTERPRISE }
 public enum Role { ADMIN, EDITOR, VIEWER }
 ```
 
-Define what data your features need from your policies. It must be an interface, NOT a record.
+Define what data your features need from your policies as a record.
 ```java
 @Policy
-public interface AnalyticsRules {
-    default int retentionDays() { return 30; } 
-    default boolean canExport() { return false; }
-}
+public record AnalyticsRules(int retentionDays, boolean canExport) {}
 ```
 
 Inject your rule into service - a flag is required to map the rule to the service dynamically
