@@ -10,6 +10,7 @@
 * [Factories](Factories)
 * [Builders](Builders)
 * [Providers](Providers)
+* [Strategies](Strategies)
 
 # Blade State
 * [Repositories](Repositories)
@@ -22,7 +23,6 @@
 * [Persistence](Persistence)
 * [Hydration](Hydration)
 * [Serializers](Serializers)
-* [Strategies](Strategies)
 * [Policies](Policies)
 
 # Blade Govern
