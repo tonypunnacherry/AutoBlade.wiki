@@ -159,12 +159,34 @@ DataPolicy<UserSeed> gamePolicy = new PolicyWrapper<>(sqlDriver, PolicySettings.
 
 Often times, you don't want to fully hydrate your application - maybe because you only need a part of it. AutoBlade supports partial hydration, and will skip instantiating any dependencies that cannot work with your partial build. You would only be able to use what you chose to hydrate.
 
-This way, you can focus on what you *need* to update within your entity registry - reducing unnecessary memory usage and dependency injection in your service. 
+This way, you can focus on what you *need* to update within your entity registry - reducing unnecessary memory usage and dependency injection in your service.
 
-To enable partial hydration, first:
-- Define a partial contract. Blade will only fulfill what you need from the contract.
-- Send your partially hydrated data. Blade will nullify any unnecessary data that your excluded services won't be using.
+### "Source of Truth"
 
-Note: Partial hydration is designed for microservices / API endpoints, that wants to use the same AutoBlade instance as a unified packaged state controller. In this situation, when creating a new entity, you would need to "seed" the entire root blade. But if you only need to update one domain, you would be able to partially hydrate that. Just exclude unnecessary repositories from your partial blade contract. Our dev tools will help automatically formulate a schema necessary to fulfill the partial contract for you!
+You have a master repo consisting of your entire application from the root. Your team can code split across repos if they'd like, but a single "package" will represent your app - which you can import into your microservices.
 
-Blade also supports exporting/packaging partial contracts, which you can safely import into your microservices.
+### "Microservice"
+
+You need to fulfill a user request. Your microservice will import your source of truth, and use it to fulfill the request. However, with hydration that unnecessary loads a lot of data. With partial hydration, you can only import what you need.
+
+To do this, you define a "command" that injects whatever service you require.
+```java
+@Command
+public class UpdatePlayerName {
+    private final PlayerService playerService; // Imported from Master
+
+    @Inject
+    public UpdatePlayerName(PlayerService playerService) {
+        this.playerService = playerService;
+    }
+    
+    public void handle(UUID id, String name) {
+        playerService.setName(name);
+    }
+}
+```
+
+This command will cause AutoBlade to "prune" the memory footprint to only use what is necessary. We are also working on options to prune the code/storage situation though this is not nearly as much of a concern for most teams - and code usually isn't space intensive. We also generally recommend separating fully isolated domains into their own apps, but ensure that all strongly "dependent/intertwined" relations stay within a single complex.
+
+**When to split apps?**
+Use Partial Hydration for services that share a transactional boundary or a high-frequency data relation (e.g., Teams and Players). Only split into a Separate App when two domains share nothing but an ID and can tolerate eventual consistency.
