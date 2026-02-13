@@ -166,3 +166,5 @@ To enable partial hydration, first:
 - Send your partially hydrated data. Blade will nullify any unnecessary data that your excluded services won't be using.
 
 Note: Partial hydration is designed for microservices / API endpoints, that wants to use the same AutoBlade instance as a unified packaged state controller. In this situation, when creating a new entity, you would need to "seed" the entire root blade. But if you only need to update one domain, you would be able to partially hydrate that. Just exclude unnecessary repositories from your partial blade contract. Our dev tools will help automatically formulate a schema necessary to fulfill the partial contract for you!
+
+Blade also supports exporting/packaging partial contracts, which you can safely import into your microservices.
