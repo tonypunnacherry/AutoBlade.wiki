@@ -13,6 +13,7 @@ public record AnalyticsRules(int retentionDays, boolean canExport) {}
 Inject your rule into service - a flag is required to map the rule to the service dynamically
 ```java
 @Flag(Feature.ANALYTICS)
+@Scoped
 @Anchored(Anchor.PROJECT)
 public class AnalyticsService {
     private final AnalyticsRules rules;
