@@ -1,5 +1,6 @@
 # About
 * [Motivation](Motivation)
+* [Migration](Migration)
 
 # Blade Core
 * [Blades](Blades)
@@ -10,15 +11,16 @@
 * [Builders](Builders)
 * [Providers](Providers)
 
-# State Orchestration
+# Blade State
 * [Data Nodes](Data)
 * [Snapshots](Snapshots)
 * [Slicing](Slicing)
 * [Snaps](Snaps)
 * [Views](Views)
 * [Event Bus](Events)
+* [Orchestration](Orchestration)
 
-# Data & Persistence
+# Blade Persist
 * [Repositories](Repositories)
 * [Persistence](Persistence)
 * [Hydration](Hydration)
@@ -26,9 +28,8 @@
 * [Strategies](Strategies)
 * [Policies](Policies)
 
-# Governance
-* [Orchestration](Orchestration)
+# Blade Govern
 * [Proxies & Bridges](Proxies)
 * [Flags](Flags)
 * [Concurrency](Concurrency)
-* [Migration](Migration)
+
