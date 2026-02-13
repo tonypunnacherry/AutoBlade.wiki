@@ -1,21 +1,34 @@
 # About
 * [Motivation](Motivation)
-# Documentation
-* [Creating Blades](Blades)
-* [Injecting Services](Injection)
-* [Preparing Anchors](Anchors)
-* [Building Repositories](Repositories)
-* [Scoping Services](Scoped)
-* [Using Factories](Factories)
-* [Using Builders](Builders)
-* [Mapping Strategies](Strategies)
-* [Feature Flags](Flags)
-* [Policy Injection](Policies)
-* [Proxies and Bridges](Proxies)
+
+# Blade Core
+* [Blades](Blades)
+* [Anchors](Anchors)
+* [Injection](Injection)
+* [Scoped Services](Scoped)
+* [Factories](Factories)
+* [Builders](Builders)
+* [Providers](Providers)
+
+# State Orchestration
 * [Data Nodes](Data)
 * [Snapshots](Snapshots)
-* [Serializers](Serializers)
-* [Persistent State](Persistence)
+* [Slicing](Slicing)
+* [Snaps](Snaps)
+* [Views](Views)
 * [Event Bus](Events)
+
+# Data & Persistence
+* [Repositories](Repositories)
+* [Persistence](Persistence)
+* [Hydration](Hydration)
+* [Serializers](Serializers)
+* [Strategies](Strategies)
+* [Policies](Policies)
+
+# Governance
 * [Orchestration](Orchestration)
-* [Migration from Dagger](Migration)
+* [Proxies & Bridges](Proxies)
+* [Flags](Flags)
+* [Concurrency](Concurrency)
+* [Migration](Migration)
