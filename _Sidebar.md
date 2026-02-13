@@ -12,6 +12,7 @@
 * [Providers](Providers)
 
 # Blade State
+* [Repositories](Repositories)
 * [Data Nodes](Data)
 * [Snapshots](Snapshots)
 * [Slicing](Slicing)
@@ -21,7 +22,6 @@
 * [Orchestration](Orchestration)
 
 # Blade Persist
-* [Repositories](Repositories)
 * [Persistence](Persistence)
 * [Hydration](Hydration)
 * [Serializers](Serializers)
