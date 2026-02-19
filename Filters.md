@@ -38,12 +38,12 @@ Select[Anchor]s<F, S>
 
 You can also use predicates to "guard" an optional service. Just add `@Guard(YourFilterName.class)` to the service. This will bind your service as optional, and only return it if the predicate is satisfied. This is different from validation, which evaluates assisted parameters and throws an error if validation fails (see next page). 
 
-## Optional
+## Condition
 
 Filters allow you to make services optional. Thus, you can use the following predicates as needed:
 ```java
-Optional<F, S>
-OptionalFor[Anchor]<F, S>
+Condition<F, S>
+Condition[Anchor]<F, S>
 ```
 
 If the filter fails, the service will not execute, assuming you use `ifPresent` with the returned Optional wrapper.
