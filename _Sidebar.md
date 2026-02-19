@@ -15,6 +15,8 @@
 
 # Blade State
 * [Repositories](Repositories)
+* [Filters](Filters)
+* [Validators](Validators)
 * [Data Nodes](Data)
 * [Snapshots](Snapshots)
 * [Event Bus](Events)
