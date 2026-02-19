@@ -10,18 +10,23 @@ First, you would create a root blade for the app, then entity blades for each co
 ```java
 @Repository
 @Concurrent
+@Source("Game")
 public interface GameRepository {}
 
 @Repository
 @Anchored("Game")
+@Source("Team")
 public interface TeamRepository {}
 
 @Repository
 @Anchored("Team")
+@Source("Player")
 public interface PlayerRepository {}
 ```
 
 The `@Anchored` annotation essentially attaches the repository to a parent scope. That means all teams will be nested underneath games, and all players will be nested underneath teams. This builds a hierarchy of entities in your app. The `@Concurrent` annotation indicates that there will be concurrent access from your repository, and that AutoBlade should ensure thread safety in lookup and creation operations.
+
+The `@Source` annotation is now required to ensure that we build a clean graph.
 
 ## Building your repository
 
