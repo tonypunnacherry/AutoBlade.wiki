@@ -9,9 +9,9 @@
 * [Scoped Services](Scoped)
 * [Factories](Factories)
 * [Builders](Builders)
-* [Providers](Providers)
 * [Strategies](Strategies)
 * [Proxies](Proxies)
+* [Dagger Integration](Integration)
 
 # Blade State
 * [Repositories](Repositories)
