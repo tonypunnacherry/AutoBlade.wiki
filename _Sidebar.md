@@ -13,7 +13,7 @@
 
 # Blade State
 * [Repositories](Repositories)
-* [Filters and Predicates](Filters and Predicates)
+* [Filters and Predicates](Filters)
 * [Validators](Validators)
 * [Data Nodes](Data)
 * [Snapshots](Snapshots)
