@@ -36,3 +36,5 @@ All<F>
 Count<F>
 Select<F, R>
 ```
+
+You can also use predicates to "guard" an optional service. Just add `@Guard(YourFilterName.class)` to the service. This will bind your service as optional, and only return it if the predicate is satisfied. This is different from validation, which evaluates assisted parameters and throws an error if validation fails (see next page). 
