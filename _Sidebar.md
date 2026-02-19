@@ -1,6 +1,5 @@
 # About
 * [Motivation](Motivation)
-* [Migration](Migration)
 
 # Blade Core
 * [Blades](Blades)
