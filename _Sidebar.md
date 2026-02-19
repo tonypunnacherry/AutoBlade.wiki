@@ -9,8 +9,7 @@
 * [Factories](Factories)
 * [Builders](Builders)
 * [Strategies](Strategies)
-* [Proxies](Proxies)
-* [Dagger Integration](Integration)
+* [With Dagger](Integration)
 
 # Blade State
 * [Repositories](Repositories)
